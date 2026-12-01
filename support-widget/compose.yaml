@@ -1,0 +1,11 @@
+services:
+  support-frontend:
+    build:
+      context: .
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?Set VITE_SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:?Set VITE_SUPABASE_ANON_KEY}
+        VITE_CHAT_API_URL: ${VITE_CHAT_API_URL:-http://localhost:8080}
+    ports:
+      - "${SUPPORT_FRONTEND_PORT:-5173}:80"
+    restart: unless-stopped

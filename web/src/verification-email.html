@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify your email address</title>
+  <style>
+    body, table, td, a {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    table, td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+    body {
+      background-color: #f4f7fc;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+  </style>
+</head>
+<body style="background-color: #f4f7fc; padding: 20px 0;">
+
+  <div class="email-container" style="max-width: 680px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: rgba(13, 59, 102, 0.12) 0px 20px 40px; border: 1px solid rgb(226, 232, 240); background-color: rgb(255, 255, 255);">
+    
+    <!-- Header Section -->
+    <div class="gradient-header" style="background: linear-gradient(135deg, rgb(13, 59, 102) 0%, rgb(9, 83, 151) 35%, rgb(0, 180, 216) 65%, rgb(0, 180, 216) 100%); box-shadow: rgba(20, 103, 180, 0.3) 0px 10px 25px, rgba(255, 255, 255, 0.5) 0px -2px 10px inset; border-radius: 16px 16px 0px 0px; padding: 45px 30px; text-align: center;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 25px;">
+        <tbody>
+          <tr>
+            <td align="center">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border: 1px solid rgba(41, 41, 40, 0.486); border-radius: 40px; padding: 10px; box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 10px; background-color: rgb(255, 255, 255);">
+                <tbody>
+                  <tr>
+                    <td align="center" style="padding: 10px 20px;">
+                      <img src="https://academy.tatapower.solar/logo.svg" alt="Academy logo" width="160" style="max-width: 160px; height: auto; display: block; border: 0;">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="badge-approved" style="display: inline-block; background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.5); padding: 8px 20px; border-radius: 50px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 15px; text-shadow: rgba(0, 0, 0, 0.3) 0px 1px 3px; color: rgb(255, 255, 255);">
+        Account verification
+      </div>
+
+      <h1 style="margin: 0px; font-size: 24px; font-weight: 800; text-shadow: rgba(0, 0, 0, 0.2) 0px 2px 8px; letter-spacing: -0.5px; color: rgb(255, 255, 255);">
+        VERIFY YOUR EMAIL ADDRESS
+      </h1>
+      <p style="margin-top: 8px; font-size: 15px; font-weight: 500; color: rgb(224, 242, 254);">
+        Confirm your email to activate your academy account
+      </p>
+    </div>
+
+    <!-- Body Section -->
+    <div class="content-body" style="padding: 40px 35px; line-height: 1.7; font-family: 'Segoe UI', Arial, sans-serif;">
+      
+      <div class="welcome-text" style="font-size: 20px; font-weight: 700; margin-bottom: 10px; border-bottom: 2px solid rgb(226, 232, 240); padding-bottom: 10px; color: rgb(13, 59, 102);">
+        Hello,
+      </div>
+      <p style="margin-top: 0px; margin-bottom: 20px; font-size: 16px; font-weight: 700; color: rgb(9, 83, 151);">
+        {{EMAIL}}
+      </p>
+
+      <p style="font-size: 15px; color: rgb(51, 65, 85);">
+        Thanks for creating an account. Confirm that you own this email address to complete registration. This link is for account verification only; it is not an agreement or a signature.
+      </p>
+
+      <!-- Email verification link -->
+      <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px dashed rgb(0, 180, 216); border-radius: 12px; padding: 25px; text-align: center; margin: 25px 0;">
+        <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgb(13, 59, 102);">
+          Verify your email address
+        </p>
+        <a href="{{VERIFY_URL}}" style="display: inline-block; background-color: #ffffff; border: 1px solid #bae6fd; border-radius: 8px; padding: 12px 30px; font-size: 18px; font-weight: 700; color: rgb(13, 59, 102); text-decoration: none;">Confirm email</a>
+        <p style="margin: 10px 0 0 0; font-size: 12px; color: rgb(71, 85, 105);">
+          If you did not create this account, you can ignore this message.
+        </p>
+      </div>
+
+      <div class="section-card" style="background: rgb(248, 250, 252); border-left: 4px solid rgb(9, 83, 151); padding: 22px; border-radius: 8px; margin: 25px 0px;">
+        <h3 style="margin-top: 0px; font-size: 17px; color: rgb(13, 59, 102);">
+          Didn't request this?
+        </h3>
+        <p style="margin-bottom: 12px; font-size: 14px; color: rgb(51, 65, 85);">
+          No action is needed. The account will remain unverified until the email address is confirmed.
+        </p>
+      </div>
+
+      <!-- Call to Action -->
+      <div style="text-align: center; margin: 35px 0;">
+        <a href="{{VERIFY_URL}}" class="cta-button" style="display: inline-block; padding: 16px 36px; background: linear-gradient(135deg, rgb(9, 83, 151) 0%, rgb(0, 180, 216) 100%); text-decoration: none; font-size: 15px; font-weight: 700; border-radius: 50px; box-shadow: rgba(20, 103, 180, 0.35) 0px 8px 20px; letter-spacing: 0.5px; color: rgb(255, 255, 255);">
+          Verify email
+        </a>
+      </div>
+
+      <div style="margin-top: 35px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+        <p style="margin: 0px; font-size: 14px; color: rgb(9, 83, 151);">Thank you,</p>
+        <p style="margin: 5px 0px 0px; font-weight: 700; font-size: 16px; color: rgb(13, 59, 102);">Academy Support</p>
+        <p style="margin: 0px; font-size: 13px; color: rgb(148, 163, 184);">Automated message — please do not reply.</p>
+      </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer" style="padding: 30px; text-align: center; font-size: 12px; font-family: 'Segoe UI', Arial, sans-serif; color: rgb(186, 203, 226); background-color: rgb(10, 48, 85);">
+      <p style="margin: 0 0 10px 0;">This is an automated account message.</p>
+      <p style="margin: 0;">
+        Requires Assistance? <a href="https://tatasolar.github.io/price/contact.html" style="text-decoration: none; color: rgb(56, 189, 248);">Contact Agent</a> | <a href="https://tatasolar.github.io/school/" style="text-decoration: none; color: rgb(56, 189, 248);">Training Portal</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

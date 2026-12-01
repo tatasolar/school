@@ -1,0 +1,5 @@
+import { useCookieBanner } from '@/hooks/use-cookie-banner';
+export function CookieBanner() {
+ const b = useCookieBanner(); if (!b.isOpen) return null;
+ return <section className="cookie-panel glass" role="dialog" aria-label="Cookie preferences"><strong>Your privacy, your choice.</strong><p>Essential cookies keep the academy running. Optional cookies support statistics, ads and platform improvements.</p>{b.isCustomizing && <div>{(['analytics','marketing','platformAnalytics'] as const).map((k,i)=><label className="cookie-choice" key={k}><input type="checkbox" checked={b.choices[k]} onChange={e=>b.setChoice(k,e.target.checked)}/>{['Analytics — visitor statistics','Marketing — ads and embedded videos','Platform analytics — Hostinger product improvements'][i]}</label>)}</div>}<div className="button-row"><button onClick={b.rejectOptional}>Reject optional</button><button onClick={b.isCustomizing ? b.saveChoices : b.customize}>{b.isCustomizing?'Save choices':'Customize'}</button><button className="primary" onClick={b.acceptAll}>Accept all</button></div></section>;
+}

@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+        VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:-}
+        VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID:-tpscl-4b366}
+        VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID:-}
+        VITE_CHAT_WIDGET_SCRIPT_URL: ${VITE_CHAT_WIDGET_SCRIPT_URL:-}
+        VITE_CHAT_API_URL: ${VITE_CHAT_API_URL:-http://localhost:8081}
+        VITE_SUPPORT_SUPABASE_URL: ${VITE_SUPPORT_SUPABASE_URL:-}
+        VITE_SUPPORT_SUPABASE_ANON_KEY: ${VITE_SUPPORT_SUPABASE_ANON_KEY:-}
+    env_file: .env.docker
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase-admin.json
+    volumes:
+      - ${FIREBASE_ADMIN_CREDENTIALS_FILE:-./firebase-admin.json}:/run/secrets/firebase-admin.json:ro
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    restart: unless-stopped

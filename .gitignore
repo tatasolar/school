@@ -1,0 +1,4 @@
+.env
+firebase-admin.json
+web/.env
+support-widget/.env

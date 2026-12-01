@@ -1,0 +1,31 @@
+name: Build Docker Image
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        run: |
+          if [ -f web/Dockerfile ]; then
+            docker build -t school-frontend:latest -f web/Dockerfile web
+          elif [ -f Dockerfile ]; then
+            docker build -t school-frontend:latest .
+          else
+            echo "No Dockerfile found in web/ or root; skipping docker build."
+            exit 0
+          fi

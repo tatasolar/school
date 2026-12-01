@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flock-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skew(0deg, 0deg) scale(1);
+    filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.35));
+    text-shadow: 0 0 0 rgba(234, 179, 8, 0);
+  }
+  10% {
+    transform: translate3d(-3px, -5px, 0) rotate(-0.6deg) skew(-0.3deg, 0.2deg) scale(1.01);
+    filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.35));
+    text-shadow: 0 3px 12px rgba(22, 163, 74, 0.14);
+  }
+  25% {
+    transform: translate3d(4px, -3px, 0) rotate(1deg) skew(0.4deg, -0.2deg) scale(1.01);
+    filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.32));
+    text-shadow: 0 4px 14px rgba(234, 179, 8, 0.16);
+  }
+  40% {
+    transform: translate3d(-5px, 4px, 0) rotate(-0.8deg) skew(-0.2deg, 0.4deg) scale(0.995);
+    filter: drop-shadow(0 0 9px rgba(34, 197, 94, 0.32));
+  }
+  60% {
+    transform: translate3d(3px, 6px, 0) rotate(0.6deg) skew(0.3deg, -0.4deg) scale(1);
+    filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.32));
+    text-shadow: 0 4px 16px rgba(16, 185, 129, 0.16);
+  }
+  75% {
+    transform: translate3d(-2px, -2px, 0) rotate(-0.4deg) skew(-0.5deg, 0.3deg) scale(1.01);
+    filter: drop-shadow(0 0 11px rgba(34, 197, 94, 0.35));
+  }
+  90% {
+    transform: translate3d(2px, 3px, 0) rotate(0.5deg) skew(0.2deg, -0.3deg) scale(1);
+    filter: drop-shadow(0 0 9px rgba(16, 185, 129, 0.34));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skew(0deg, 0deg) scale(1);
+    filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.28));
+    text-shadow: 0 0 0 rgba(234, 179, 8, 0);
+  }
+}
+
+@keyframes flock-drift-slow {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skew(0deg, 0deg) scale(1);
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.24));
+  }
+  15% {
+    transform: translate3d(2px, -4px, 0) rotate(0.4deg) skew(0.2deg, 0.1deg) scale(1.01);
+    filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.28));
+  }
+  35% {
+    transform: translate3d(-3px, -6px, 0) rotate(-0.7deg) skew(-0.4deg, 0.3deg) scale(0.995);
+    filter: drop-shadow(0 0 9px rgba(234, 179, 8, 0.28));
+  }
+  55% {
+    transform: translate3d(3px, 5px, 0) rotate(0.5deg) skew(0.3deg, -0.2deg) scale(1.005);
+    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.26));
+  }
+  80% {
+    transform: translate3d(-2px, 3px, 0) rotate(-0.3deg) skew(-0.2deg, 0.2deg) scale(1);
+    filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.24));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) skew(0deg, 0deg) scale(1);
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.22));
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+
+.animate-flock {
+  display: inline-block;
+  will-change: transform, filter, text-shadow;
+  animation: flock-drift 6s ease-in-out infinite;
+}
+
+.animate-flock-slow {
+  display: inline-block;
+  will-change: transform, filter, text-shadow;
+  animation: flock-drift-slow 8s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
